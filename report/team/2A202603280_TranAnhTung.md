@@ -1,7 +1,7 @@
 # Báo cáo cá nhân · Day 23
 
-- MSSV: ……
-- Họ và tên: ……
+- MSSV: 2A202603280
+- Họ và tên: Trần Anh Tùng
 - Tên nhóm: Nhóm 11 · vai trò TV5 (OMS Bài 4 Pose, chủ trì Ô 4)
 
 ## Phần việc và bằng chứng

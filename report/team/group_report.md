@@ -1,6 +1,6 @@
 # Hồ sơ gói dữ liệu cabin GĐ2 — Ô 4: QC tự động (lô CAB-B01)
 
-Người lập: TV5 · Nhóm 11   Ngày: ……   Guideline: Day21-DMS Gán nhãn và kiểm tra · Day22-OMS và kiểm tra
+Người lập: Trần Anh Tùng (TV5) · Nhóm 11   Ngày: ……   Guideline: Day21-DMS Gán nhãn và kiểm tra · Day22-OMS và kiểm tra
 
 <!-- BẢN NHÁP (TV5). Số mục quét đã đếm từ lô CAB-B01. Số cờ chỉ điền SAU KHI TV2 chốt
      ket-qua/report_CAB-B01.csv, bằng lệnh:
