@@ -35,7 +35,6 @@ Mã quy tắc theo `docs/ma-quy-tac.md`.
 - Quy tắc còn báo nhầm nhiều / giới hạn:
   - `seat_theo_hong` không cờ khi ghế đã có người khác cùng seat (để `trung_ghe` báo) hoặc khi hông nằm trong box ghế trẻ em (để `ghe_tre_lech` báo) — tránh hai cờ cho một lỗi.
   - `belt_khong_can_cu` coi "có mặt nạ dây của ghế" là đủ căn cứ, không kiểm mặt nạ có nằm trên người hay không.
-  - …
 
 ## 4. Quyết định lô: Release / Hold / Rework
 - Quyết định: …… (chờ cả nhóm chốt)
