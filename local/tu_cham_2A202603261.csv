@@ -1,0 +1,7 @@
+nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,2,Đã nắm quy trình thu thập theo yêu cầu ma trận phủ và kiểm tra điều kiện thu dữ liệu.,Ôn lại cách đọc bảng mục tiêu ma trận phủ để áp dụng cho lô dữ liệu mới.
+Synthetic & domain gap,Day 17–18,2,Biết phân biệt dữ liệu synthetic và real trong manifest cũng như nguyên tắc không đưa synthetic vào tập test.,Kiểm tra kỹ cột source khi chia tập train/test ở các bài thực hành sau.
+Pipeline & active learning,Day 19,2,Hiểu quy trình kiểm chéo tự động kết hợp người kiểm mở ảnh xác nhận cờ trước khi sửa nhãn.,Rà soát lại vòng lặp từ cờ script đến quyết định sửa nhãn hoặc giữ nguyên.
+Road elements & SVM,Day 20,2,Đã nắm cách đối chiếu quy tắc gán nhãn với dữ liệu thực tế và kiểm tra giá trị hợp lệ.,Ôn lại các mẫu lỗi biên giới giữa nhãn hợp lệ và lỗi thật.
+Gán nhãn DMS & OMS,Day 21–22,3,Đã cài đặt đối chiếu hai chiều events.csv và frames.csv cùng ngưỡng SO_FRAME_TOI_THIEU theo quy ước Day 21.,Mở lại 2–3 clip trong lo/CAB-B01 để đối chiếu trực quan ngưỡng MAR giữa talk và yawn.
+"Cabin: thu, đồng ý, script QC",Day 23,3,"Hoàn thành TODO-3 và tuychon_dms_mar_kich_ban trong src/kiem_cabin.py đạt 100.0% precision bắt buộc trên luyen/CAB-L01 và viết báo cáo cá nhân.",Gộp PR feat/dms-ear vào main trên fork nhóm và nộp URL fork cùng tệp tự chấm lên LMS.
