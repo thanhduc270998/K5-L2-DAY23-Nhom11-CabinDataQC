@@ -27,6 +27,7 @@ from cabin_chuan import (GIA_TRI, SU_KIEN, SO_FRAME_TOI_THIEU, SKELETON, EAR_DIE
                          THUOC_TINH_PERSON, CAP_POSE, MOC_DAU, NGUONG_POSE_VISIBLE,
                          doc_csv, ear_mat, mar, runs, doc_coco)
 import qc_hoso
+import qc_oms_pose  # TV5: TODO-7 + OMS nâng cao theo pose
 
 FLAGS = []
 def flag(phan, doi_tuong, vi_tri, quy_tac, muc, bai, chi_tiet):
@@ -186,7 +187,7 @@ def todo7_bai4_pose(L):
     - dưới 6 điểm Visible mà scope khác UNCERTAIN_SCOPE (khi còn mốc đầu 1–5);
     - L/R theo ảnh: x(7) < x(6) và x(13) < x(12). KHÔNG kiểm cổ tay: khoanh tay là hợp lệ.
     """
-    pass
+    qc_oms_pose.bai4_pose(L, flag)              # TV5 · src/qc_oms_pose.py
 
 # =====================================================================
 # TUỲ CHỌN (+)
@@ -204,7 +205,8 @@ def tuychon_oms_nang_cao(L):
     """(+) seat theo hông (trung điểm pose 12–13 nằm trong vùng ghế nào, so_do_ghe.json);
     belt=fastened mà hai vai không Visible; person nằm trong box child_seat nhưng khác seat;
     child_seat không có trẻ -> ứng viên 'ghế trống hay thiếu nhãn trẻ' (mức thấp, phải mở ảnh)."""
-    pass
+    qc_oms_pose.oms_nang_cao_pose(L, flag)      # TV5 · seat_theo_hong, belt_khong_can_cu
+    # TV4 thêm: qc_oms_mask.oms_nang_cao_ghe_tre(L, flag)  # ghe_tre_lech, ghe_tre_khong_tre
 
 def tuychon_bai3_vi_tri(L):
     """(+) điểm ngoài hộp mặt; skeleton nhảy > 10% bề rộng mặt giữa hai frame;
