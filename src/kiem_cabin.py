@@ -27,6 +27,7 @@ from cabin_chuan import (GIA_TRI, SU_KIEN, SO_FRAME_TOI_THIEU, SKELETON, EAR_DIE
                          THUOC_TINH_PERSON, CAP_POSE, MOC_DAU, NGUONG_POSE_VISIBLE,
                          doc_csv, ear_mat, mar, runs, doc_coco)
 import qc_hoso
+import qc_dms_bai3  # TV3: TODO-4 (EAR), TODO-5 (Bài 3), vị trí Bài 3
 import qc_oms_pose  # TV5: TODO-7 + OMS nâng cao theo pose
 
 FLAGS = []
@@ -221,24 +222,12 @@ def todo3_dms_su_kien_vs_frame(L):
                  "Nhãn frame nằm ngoài tập GIA_TRI")
 
 def todo4_dms_ear(L):
-    """TODO-4 (DMS × Bài 3). EAR đối chiếu nhãn eye — NGƯỠNG THEO TỪNG CLIP.
-    - EAR mỗi mắt: ear_mat(diem, "mattrai") / ear_mat(diem, "matphai") (6 trên 8 điểm, xem cabin_chuan).
-    - Mức "mắt mở" của clip = trung vị EAR ở các frame eye=open của chính clip đó.
-    - Cờ đoạn >= 5 frame: eye=open mà EAR < 45% mức mở (mỗi mắt xét riêng).
-    Đừng dùng một ngưỡng chung 0,2 cho mọi người: thử rồi xem clip đeo kính trong lô luyện.
-    Mỗi cờ là câu hỏi: nhãn sai (mắt nhắm thật) hay điểm Bài 3 sai (lóa kính)? -> mở video.
-    """
-    pass
+    """TODO-4 (DMS × Bài 3). EAR đối chiếu nhãn eye — ngưỡng theo từng clip (xem src/qc_dms_bai3.py)."""
+    qc_dms_bai3.todo4_dms_ear(L, flag, gop_frame)
 
 def todo5_bai3_cau_truc(L):
-    """TODO-5 (Bài 3, Facial Landmark 50). Với mỗi (clip, frame):
-    - Point ID lặp trong group; skeleton thiếu hẳn (mọi điểm của skeleton không có dòng nào);
-    - điểm vừa occluded=1 vừa outside=1;
-    - trái/phải THEO ẢNH: trung bình x của mattrai (14–21) phải nhỏ hơn matphai (22–29);
-      longmaytrai (0–4) nhỏ hơn longmayphai (5–9).
-    Gộp các frame liền nhau bằng gop_frame() để báo theo đoạn.
-    """
-    pass
+    """TODO-5 (Bài 3, Facial Landmark 50). Cấu trúc 50 điểm (xem src/qc_dms_bai3.py)."""
+    qc_dms_bai3.todo5_bai3_cau_truc(L, flag, gop_frame)
 
 def todo6_bai2_mat_na(L):
     from qc_oms_mask import todo6_bai2_mat_na as run
@@ -317,9 +306,8 @@ def tuychon_oms_nang_cao(L):
     oms_nang_cao_ghe_tre(L, flag)                # TV4 · ghe_tre_lech, ghe_tre_khong_tre
 
 def tuychon_bai3_vi_tri(L):
-    """(+) điểm ngoài hộp mặt; skeleton nhảy > 10% bề rộng mặt giữa hai frame;
-    thứ tự dọc mắt < mũi < miệng (mức thấp: mặt ngửa với camera táp-lô là hợp lệ)."""
-    pass
+    """(+) Vị trí Bài 3: ngoài hộp, nhảy điểm, thứ tự dọc (xem src/qc_dms_bai3.py)."""
+    qc_dms_bai3.tuychon_bai3_vi_tri(L, flag, gop_frame)
 
 # =====================================================================
 def main():

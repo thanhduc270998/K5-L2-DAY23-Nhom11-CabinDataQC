@@ -14,7 +14,7 @@
 
 | Việc | Người phụ trách | Bằng chứng |
 | --- | --- | --- |
-| Setup và tích hợp script | Trần Trọng Hoàng Vũ (TV2), Trương Thành Đức (TV1) | `src/kiem_cabin.py`, `src/qc_*.py`, `ket-qua/report_CAB-B01.csv` |
-| Đối chiếu cờ DMS, OMS và hồ sơ | Nguyễn Thái Đức (TV4) chủ trì; cả 5 thành viên kiểm theo mảng | `ket-qua/issue_list.csv`, `ket-qua/issue/` |
+| Setup và tích hợp script | Trần Trọng Hoàng Vũ (TV2), Trương Thành Đức (TV1) | `src/kiem_cabin.py`, `src/qc_hoso.py`, `src/qc_dms_bai3.py`, `src/qc_oms_mask.py`, `src/qc_oms_pose.py`, `ket-qua/report_CAB-B01.csv` |
+| Đối chiếu cờ DMS, OMS và hồ sơ | Nguyễn Thái Đức (TV4) chủ trì; cả 5 thành viên kiểm theo mảng | `ket-qua/issue_list.csv` (42 cờ: `I-001`–`I-042`, đủ 13/13 cờ OMS mức `cao`), `ket-qua/issue/` (21 ảnh) |
 | Tổng hợp Ô 4 và quyết định lô | Trần Anh Tùng (TV5), Phạm Đức Việt (TV3) cung cấp lỗi lọt | `report/team/group_report.md` |
-| Soát fork và hồ sơ nộp | Trần Trọng Hoàng Vũ (TV2), Trương Thành Đức (TV1) | `TEAM.md`, `ket-qua/prompt_ai.md`, 5 báo cáo cá nhân trong `report/team/` |
+| Soát fork và hồ sơ nộp | Trần Trọng Hoàng Vũ (TV2), Trương Thành Đức (TV1) | `TEAM.md`, `ket-qua/prompt_ai.md`, 5 báo cáo cá nhân trong `report/team/`, `tests/test_qc_hoso.py` |
