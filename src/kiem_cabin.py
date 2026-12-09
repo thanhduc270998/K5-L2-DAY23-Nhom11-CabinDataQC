@@ -184,13 +184,8 @@ def todo5_bai3_cau_truc(L):
     pass
 
 def todo6_bai2_mat_na(L):
-    """TODO-6 (Bài 2, mặt nạ dây an toàn; category 'seatbelt', attributes part/seat).
-    - person belt=fastened mà ghế đó không có mặt nạ part=diagonal;
-    - cổ tay (pose 10, 11) Visible nằm trong mặt nạ dây chéo -> mặt nạ phủ tay (chỉ tô pixel nhìn thấy);
-    - hai mặt nạ trùng nhau > 30% diện tích mặt nạ nhỏ hơn.
-    Gợi ý: vẽ polygon ra ảnh nhị phân bằng PIL.ImageDraw.polygon rồi so pixel (numpy).
-    """
-    pass
+    from qc_oms_mask import todo6_bai2_mat_na as run
+    run(L, flag)
 
 def todo7_bai4_pose(L):
     """TODO-7 (Bài 4, pose 17 điểm, L = trái ảnh = số lẻ).
@@ -215,10 +210,8 @@ def tuychon_dms_mar_kich_ban(L):
     pass
 
 def tuychon_oms_nang_cao(L):
-    """(+) seat theo hông (trung điểm pose 12–13 nằm trong vùng ghế nào, so_do_ghe.json);
-    belt=fastened mà hai vai không Visible; person nằm trong box child_seat nhưng khác seat;
-    child_seat không có trẻ -> ứng viên 'ghế trống hay thiếu nhãn trẻ' (mức thấp, phải mở ảnh)."""
-    pass
+    from qc_oms_mask import tuychon_oms_nang_cao as run
+    run(L, flag)
 
 def tuychon_bai3_vi_tri(L):
     """(+) điểm ngoài hộp mặt; skeleton nhảy > 10% bề rộng mặt giữa hai frame;
