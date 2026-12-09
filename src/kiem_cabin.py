@@ -149,7 +149,76 @@ def todo3_dms_su_kien_vs_frame(L):
     Sau giờ thực hành, bổ sung nhãn frame ngoài GIA_TRI và hai sự kiện cùng loại chồng nhau.
     Dùng các mã quy tắc trong bảng mã QC để report được chấm đúng loại lỗi.
     """
-    pass
+    for clip, evs in L["events"].items():
+        frames = L["frames"].get(clip, [])
+        # a) Chiều 1: sự kiện -> frame
+        for ev in evs:
+            s, t = int(ev["start"]), int(ev["end"])
+            if s > t or t - s + 1 < SO_FRAME_TOI_THIEU.get(ev["event"], 1):
+                continue
+            seg = [r for r in frames if s <= int(r["frame"]) <= t]
+            if not seg:
+                continue
+            kind = ev["event"]
+            if kind == "eyes_closed" and any(r["eye"] == "open" for r in seg):
+                flag("dms", clip, f"{s}-{t}", "su_kien_vs_frame", "cao", "DMS",
+                     "Sự kiện eyes_closed chứa frame eye=open")
+            elif kind == "yawn" and sum(1 for r in seg if r["mouth"] == "yawn") * 2 < len(seg):
+                flag("dms", clip, f"{s}-{t}", "su_kien_vs_frame", "cao", "DMS",
+                     "Sự kiện yawn có < 50% frame mouth=yawn")
+            elif kind == "phone" and sum(1 for r in seg if r["gaze"] == "phone") * 2 < len(seg):
+                flag("dms", clip, f"{s}-{t}", "su_kien_vs_frame", "cao", "DMS",
+                     "Sự kiện phone có < 50% frame gaze=phone")
+
+        # Chồng lấn: hai sự kiện cùng loại giao nhau
+        by_kind = defaultdict(list)
+        for ev in evs:
+            s, t = int(ev["start"]), int(ev["end"])
+            if s <= t:
+                by_kind[ev["event"]].append((s, t))
+        for kind, intervals in by_kind.items():
+            intervals.sort()
+            for i in range(len(intervals) - 1):
+                s1, t1 = intervals[i]
+                s2, t2 = intervals[i + 1]
+                if s2 <= t1:
+                    flag("dms", clip, f"{s1}-{max(t1, t2)}", "chong_lan", "cao", "DMS",
+                         f"Hai sự kiện {kind} chồng nhau ({s1}-{t1} và {s2}-{t2})")
+
+    # b) Chiều 2: frame -> sự kiện & nhãn ngoài GIA_TRI
+    checks = [
+        ("eye", "closed", "eyes_closed"),
+        ("mouth", "yawn", "yawn"),
+        ("gaze", "phone", "phone"),
+    ]
+    for clip, frames in L["frames"].items():
+        if not frames:
+            continue
+        evs = L["events"].get(clip, [])
+        for col, val, kind in checks:
+            min_len = SO_FRAME_TOI_THIEU[kind]
+            for i_s, i_t in runs([r[col] == val for r in frames]):
+                s, t = int(frames[i_s]["frame"]), int(frames[i_t]["frame"])
+                if t - s + 1 < min_len:
+                    continue
+                max_ov = 0
+                for ev in evs:
+                    if ev["event"] == kind:
+                        es, et = sorted((int(ev["start"]), int(ev["end"])))
+                        ov = max(0, min(t, et) - max(s, es) + 1)
+                        if ov > max_ov:
+                            max_ov = ov
+                if max_ov * 2 < (t - s + 1):
+                    flag("dms", clip, f"{s}-{t}", "frame_thieu_su_kien", "cao", "DMS",
+                         f"Đoạn {col}={val} ({t - s + 1} frame) thiếu sự kiện {kind}")
+
+        bad_frames = [
+            int(r["frame"]) for r in frames
+            if any(r[c] not in GIA_TRI[c] for c in GIA_TRI)
+        ]
+        for s, t in gop_frame(bad_frames):
+            flag("dms", clip, f"{s}-{t}", "gia_tri_khong_hop_le", "cao", "DMS",
+                 "Nhãn frame nằm ngoài tập GIA_TRI")
 
 def todo4_dms_ear(L):
     """TODO-4 (DMS × Bài 3). EAR đối chiếu nhãn eye — NGƯỠNG THEO TỪNG CLIP.
@@ -199,7 +268,53 @@ def tuychon_danh_tinh_nang_cao(L):
 def tuychon_dms_mar_kich_ban(L):
     """(+) MAR (môi trong 42/46, 44/48) cao >= 10 frame mà mouth không phải yawn; số sự kiện
     theo kich_ban.csv (cột su_kien_ky_vong) khác số sự kiện đã gán -> cờ cấp clip (vi_tri trống)."""
-    pass
+    # 1. MAR cao >= 10 frame liên tiếp mà mouth != "yawn" (bỏ qua occluded)
+    for clip, frames in L["frames"].items():
+        if not frames:
+            continue
+        mars = []
+        closed_mars = []
+        for r in frames:
+            f = int(r["frame"])
+            m = mar(diem_dung_duoc(L, clip, f))
+            mars.append((f, r["mouth"], m))
+            if m is not None and r["mouth"] == "closed":
+                closed_mars.append(m)
+        base = statistics.median(closed_mars) if closed_mars else 0.15
+        nguong = max(0.60, base * 3.0)
+        hi = [m is not None and m >= nguong and mouth not in ("yawn", "occluded")
+              for _, mouth, m in mars]
+        for i_s, i_t in runs(hi):
+            s, t = mars[i_s][0], mars[i_t][0]
+            if t - s + 1 >= 10:
+                flag("dms", clip, f"{s}-{t}", "mar_vs_nhan", "tb", "DMS",
+                     f"MAR cao (>= {nguong:.2f}) liên tiếp {t - s + 1} frame nhưng mouth != yawn")
+
+    # 2. So sánh số sự kiện trong events.csv với kich_ban.csv (su_kien_ky_vong)
+    for r in L["manifest"]:
+        fname = r["file"]
+        if not fname.endswith(".mp4"):
+            continue
+        clip = os.path.splitext(fname)[0]
+        if clip not in L["frames"] and clip not in L["events"]:
+            continue
+        kb = L["kich_ban"].get(r["scenario"])
+        if not kb:
+            continue
+        raw_exp = kb["su_kien_ky_vong"].strip()
+        expected = Counter()
+        if raw_exp and raw_exp != "-":
+            for part in raw_exp.split(";"):
+                if "=" in part:
+                    k, v = part.split("=", 1)
+                    expected[k.strip()] = int(v.strip())
+        actual = Counter(ev["event"] for ev in L["events"].get(clip, []))
+        diffs = []
+        for k in SU_KIEN:
+            if actual[k] != expected[k]:
+                diffs.append(f"{k}: thực tế {actual[k]} != kỳ vọng {expected[k]}")
+        if diffs:
+            flag("dms", clip, "", "lech_kich_ban", "tb", "DMS", "; ".join(diffs))
 
 def tuychon_oms_nang_cao(L):
     """(+) seat theo hông (trung điểm pose 12–13 nằm trong vùng ghế nào, so_do_ghe.json);
