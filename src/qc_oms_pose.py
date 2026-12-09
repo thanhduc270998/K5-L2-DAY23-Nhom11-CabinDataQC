@@ -81,4 +81,34 @@ def oms_nang_cao_pose(L, flag):
     (+) belt_khong_can_cu: belt=fastened mà cả hai vai 6, 7 không Visible và không thấy dây.
     Phần ghe_tre_lech / ghe_tre_khong_tre do TV4 làm trong qc_oms_mask.py.
     """
-    pass  # Bước 5
+    for img, a in cac_person(L):
+        pid, at = a["id"], a.get("attributes", {})
+        diem = L["pose"].get(pid, {})
+
+        # a) seat theo hông: trung điểm 12–13 (có toạ độ, không Outside) rơi vào vùng ghế nào
+        hong = [diem.get(p) for p in (12, 13)]
+        if all(r and r["x"] != "" and r["outside"] == "0" for r in hong):
+            hx = sum(float(r["x"]) for r in hong) / 2
+            hy = sum(float(r["y"]) for r in hong) / 2
+            ghe = [s for s, (x1, y1, x2, y2) in L["vung_ghe"].items() if x1 <= hx <= x2 and y1 <= hy <= y2]
+            # ghế đã có person khác cùng seat -> lỗi gốc là trung_ghe (Bài 1 đã cờ), không cờ trùng
+            cung_ghe = any(b["id"] != pid and L["ten_lop"][b["category_id"]] == "person"
+                           and b.get("attributes", {}).get("seat") == at.get("seat") for b in L["anh"][img])
+            # hông nằm trong box child_seat -> lỗi gốc là ghe_tre_lech (TV4, qc_oms_mask), không cờ ở đây
+            trong_ghe_tre = any(L["ten_lop"][b["category_id"]] == "child_seat"
+                                and b["bbox"][0] <= hx <= b["bbox"][0] + b["bbox"][2]
+                                and b["bbox"][1] <= hy <= b["bbox"][1] + b["bbox"][3] for b in L["anh"][img])
+            if len(ghe) == 1 and at.get("seat") and ghe[0] != at["seat"] and not cung_ghe and not trong_ghe_tre:
+                flag("oms", img, f"ann={pid}", "seat_theo_hong", "tb", "Bài 1 × Bài 4",
+                     f"seat={at['seat']} nhưng trung điểm hông ({hx:.0f}, {hy:.0f}) nằm trong {ghe[0]}")
+
+        # b) belt=fastened thiếu căn cứ: cả hai vai không Visible (bị che ngực) và không có
+        #    mặt nạ dây nào của ghế này. Che chân mà vẫn thấy vai/dây là hợp lệ.
+        if at.get("belt") == "fastened" and diem:
+            vai_khuat = not any(p in diem and visible(diem[p]) for p in (6, 7))
+            co_day = any(L["ten_lop"][b["category_id"]] == "seatbelt"
+                         and b.get("attributes", {}).get("seat") == at.get("seat") for b in L["anh"][img])
+            if vai_khuat and not co_day:
+                flag("oms", img, f"ann={pid}", "belt_khong_can_cu", "tb", "Bài 1",
+                     f"{at.get('seat')} belt=fastened nhưng hai vai không Visible và không có mặt nạ dây"
+                     " — nên là unknown?")
