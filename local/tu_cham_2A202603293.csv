@@ -1,0 +1,8 @@
+nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,2,"Nắm được các kịch bản OMS-01 đến OMS-05 (ghế trẻ em, bế trẻ, vật bỏ quên) khi đối chiếu ảnh thật và kiểm cờ trên CAB-B01.","Xem kỹ lại phần phân biệt ghế trẻ em trống và ghế có trẻ bị thiếu nhãn như ca oms_0036."
+Synthetic & domain gap,Day 17–18,2,"Hiểu cấu trúc ảnh mô phỏng camera trần trên lô CAB-B01 và cách đối chiếu với danh sách cờ hồ sơ khi gom issue_list.csv.","Đọc lại phần tách dữ liệu synthetic khỏi tập test ở mảng hồ sơ để nắm chung cả lô."
+Pipeline & active learning,Day 19,2,"Viết mô-đun src/qc_oms_mask.py dùng PIL.ImageDraw và numpy rasterize polygon COCO rồi ghép vào kiem_cabin.py.","Ôn lại cách viết test nhỏ cho hàm kiểm giao diện tích mask và kiểm điểm nằm trong polygon."
+Road elements & SVM,Day 20,3,"Đọc và xử lý tốt định dạng segmentation polygon COCO 1.0 khi tính tỉ lệ chồng lấn > 30% giữa hai mặt nạ dây an toàn.","Xem lại cách xử lý các mặt nạ có nhiều polygon rời nhau khi dây bị vật che ở giữa."
+Gán nhãn DMS & OMS,Day 21–22,3,"Nắm rõ quy tắc Bài 2 chỉ tô pixel dây nhìn thấy (bắt đúng ca phủ cổ tay oms_0021) và ngoại lệ child_seat trống hợp lệ.","Mở xem kỹ lại hai ảnh oms_0033 (che ngực) và oms_0036 (sót trẻ) để rút kinh nghiệm khi quyết định lỗi thật hay hợp lệ."
+"Cabin: thu, đồng ý, script QC",Day 23,3,"Hoàn thành TODO-6, hai quy tắc ghế trẻ em nâng cao và chủ trì tổng hợp issue_list.csv cho cả nhóm.","Cập nhật lại mã issue trong báo cáo cá nhân cho khớp I-001–I-042 nếu cần và nộp Ô 5 lên LMS."
+

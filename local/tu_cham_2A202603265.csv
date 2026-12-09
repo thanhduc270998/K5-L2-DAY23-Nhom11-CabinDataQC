@@ -1,0 +1,8 @@
+nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,2,"Biết cách chọn mẫu kiểm tay ngoài cờ (5 ảnh OMS và 3 clip DMS) để ước lượng lỗi lọt cho mục 2 của Ô 4.","Đọc lại cách chọn mẫu phân tầng khi kiểm lô dữ liệu lớn hơn để ước lượng lỗi lọt sát hơn."
+Synthetic & domain gap,Day 17–18,2,"Nhận diện được đặc điểm hình ảnh mô phỏng của lô CAB-L01 và CAB-B01 khi mở frame kiểm lóa kính và vị trí điểm Bài 3.","Ôn lại khác biệt giữa ảnh mô phỏng và ảnh thật khi đặt ngưỡng EAR/nhảy điểm."
+Pipeline & active learning,Day 19,3,"Tách gọn toàn bộ phần Bài 3 thành mô-đun độc lập src/qc_dms_bai3.py nhận flag và gop_frame qua tham số để tránh lỗi import vòng.","Xem thêm cách viết unit test như tests/test_qc_hoso.py để sau này tự kiểm mô-đun Bài 3."
+Road elements & SVM,Day 20,2,"Áp dụng tốt cách tính tọa độ điểm trong hộp mặt và khoảng cách dịch chuyển tâm skeleton theo bề rộng mặt ở tuychon_bai3_vi_tri.","Xem lại phần tính hình học bounding box và polygon để hiểu thêm code OMS của TV4."
+Gán nhãn DMS & OMS,Day 21–22,3,"Nắm vững 50 điểm Bài 3 trái/phải theo ảnh, tính ngưỡng EAR riêng từng clip đeo kính (cab_9002) và dùng xem.py mở xác nhận ca lóa kính cab_1003.","Kiểm lại thêm vài frame có head=up ở cab_1006 để nắm rõ ngoại lệ thứ tự dọc mắt-mũi-miệng."
+"Cabin: thu, đồng ý, script QC",Day 23,3,"Hoàn thành TODO-4, TODO-5 và vị trí Bài 3 bắt đủ lỗi trên CAB-L01/CAB-B01, đồng thời kiểm mẫu ngoài cờ phát hiện oms_0021 và cab_1008.","Đọc lại group_report.md và issue_list.csv rồi tự tải tệp Ô 5 lên LMS đúng hạn."
+

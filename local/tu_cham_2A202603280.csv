@@ -1,0 +1,8 @@
+nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,2,"Đếm và tổng hợp đầy đủ quy mô quét của lô CAB-B01 (354 manifest, 8 clip, 40 ảnh, 264 nhãn, 1 632 điểm pose) vào bảng 1 của Ô 4.","Đọc kỹ lại bảng ma trận phủ phụ kiện × ánh sáng của TV1 để hiểu rõ tác động khi loại clip rút đồng ý."
+Synthetic & domain gap,Day 17–18,2,"Hiểu vai trò dữ liệu mô phỏng trong lô học và giữ nguyên yêu cầu tách synthetic khỏi tập test khi chốt quyết định Rework ở Ô 4.","Ôn nhanh lại tiêu chí đánh giá khi nào dữ liệu synthetic giúp bù lớp hiếm mà không gây lệch."
+Pipeline & active learning,Day 19,3,"Thiết kế src/qc_oms_pose.py gọn sạch theo chuẩn truyền (L, flag), tránh cờ trùng seat_theo_hong với trung_ghe và ghe_tre_lech.","Xem thêm code phần DMS (TODO-3 và Bài 3) của TV2 và TV3 để nắm trọn pipeline kiểm lô."
+Road elements & SVM,Day 20,2,"Biết cách kết hợp tọa độ bbox COCO với điểm pose 12–13 và vùng ghế so_do_ghe.json để xác định ghế theo hông.","Ôn lại phần đọc tọa độ polygon ở Bài 2 để hiểu rõ hơn sự liên kết giữa pose và mặt nạ dây."
+Gán nhãn DMS & OMS,Day 21–22,3,"Nắm chắc quy ước 17 điểm pose L=số lẻ=trái ảnh, ngoại lệ khoanh tay (ảnh 24) và UNCERTAIN_SCOPE (ảnh 28, 29), mở ảnh cắt rõ 8 ca Bài 4.","Mở xem thêm biểu đồ xem.py ear ở cab_1003 và cab_1004 để quen cả phần đối chiếu DMS."
+"Cabin: thu, đồng ý, script QC",Day 23,3,"Hoàn thành TODO-7, hai quy tắc OMS nâng cao theo pose (precision 100% trên CAB-L01), kiểm 8 ảnh OMS và chủ trì lập Ô 4 group_report.md.","Đọc rà lại bản chốt group_report.md và nộp URL fork cùng tệp Ô 5 cá nhân lên LMS đúng hạn."
+
